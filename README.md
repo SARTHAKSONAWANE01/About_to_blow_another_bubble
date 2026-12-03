@@ -1,20 +1,17 @@
 <div id="top" align="center">
 
-<img src="./assets/hero-banner.svg" alt="Dec-Training Animated Banner" width="100%" />
+<img src="./assets/hero-banner.svg" alt="Dec Training Overview Banner" width="100%" />
 
 <br/><br/>
 
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Interactive_UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![LangChain](https://img.shields.io/badge/LangChain-Orchestration-1C3C3C?style=for-the-badge&logo=chainlink&logoColor=white)](https://www.langchain.com/)
-[![Ollama](https://img.shields.io/badge/Ollama-Local_LLM-000000?style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com/)
-[![Model](https://img.shields.io/badge/Model-llama3.2-a855f7?style=for-the-badge)](https://ollama.com/library/llama3.2)
-[![Repo Size](https://img.shields.io/github/repo-size/SARTHAKSONAWANE01/Dec-Training?style=for-the-badge&color=22c55e)](https://github.com/SARTHAKSONAWANE01/Dec-Training)
-[![Last Commit](https://img.shields.io/github/last-commit/SARTHAKSONAWANE01/Dec-Training?style=for-the-badge&color=38bdf8)](https://github.com/SARTHAKSONAWANE01/Dec-Training/commits)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-0D1117?style=flat-square&logo=python&logoColor=58A6FF)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Apps-0D1117?style=flat-square&logo=streamlit&logoColor=FF4B4B)](https://streamlit.io/)
+[![LangChain](https://img.shields.io/badge/LangChain-RAG-0D1117?style=flat-square&logo=chainlink&logoColor=3FB950)](https://www.langchain.com/)
+[![Ollama](https://img.shields.io/badge/Ollama-llama3.2-0D1117?style=flat-square&logo=ollama&logoColor=F0F6FC)](https://ollama.com/)
+[![Repo Size](https://img.shields.io/github/repo-size/SARTHAKSONAWANE01/Dec-Training?style=flat-square&color=1F6FEB)](https://github.com/SARTHAKSONAWANE01/Dec-Training)
+[![Last Commit](https://img.shields.io/github/last-commit/SARTHAKSONAWANE01/Dec-Training?style=flat-square&color=238636)](https://github.com/SARTHAKSONAWANE01/Dec-Training/commits)
 
-<br/>
-
-**[Projects](#projects)** • **[Architecture](#architecture)** • **[Quick Start](#quick-start)** • **[Repo Map](#repository-structure)** • **[Streamlit Lab](#interactive-streamlit-reference)** • **[FAQ](#troubleshooting--faq)**
+[Modules](#modules) • [Architecture](#architecture) • [Quick Start](#quick-start) • [Project Structure](#project-structure) • [Tech Stack](#tech-stack) • [Troubleshooting](#troubleshooting)
 
 </div>
 
@@ -22,69 +19,45 @@
 
 ## Overview
 
-`Dec-Training` is a hands-on AI & Streamlit engineering sandbox featuring **live-streaming local LLM chat**, **interactive data & form widgets**, and **LangChain document ingestion** for Retrieval-Augmented Generation (RAG).
+**Dec Training** is a local AI engineering and Python learning repository covering:
 
-> **100% Local & Private** — runs completely on your machine using `Ollama` (`127.0.0.1:11434`) and `llama3.2`, with zero external API keys required.
+- **Streamlit Applications** — a streaming local LLM chatbot via Ollama and an interactive widget lab.
+- **RAG Pipelines** — end-to-end text and PDF ingestion, chunking, HuggingFace embeddings, and FAISS vector search.
+- **Data Analysis** — tabular analytics and visualization mini-projects using NumPy, Pandas, and Matplotlib.
+
+Everything runs locally on macOS (`myenv/` + Ollama on `127.0.0.1:11434`) without external LLM API keys.
 
 ---
 
-## Projects
+## Modules
 
-<div align="center">
-  <img src="./assets/project-cards.svg" alt="Animated Project Modules Showcase" width="100%" />
-</div>
-
-<br/>
-
-<details open>
-<summary><b>1. <code>app.py</code> — Streaming Ollama Chatbot (Port <code>8502</code>)</b></summary>
-
-A ChatGPT-style conversational interface powered by [`apps/app.py`](./apps/app.py) (`Streamlit` + `langchain-ollama`).
-
-| Feature | Implementation |
-|---|---|
-| **Model Selector** | Sidebar `st.text_input("Ollama Model", value="llama3.2")` |
-| **Creativity Control** | Sidebar `st.slider("Temperature", 0.0, 1.0, 0.7, 0.1)` |
-| **Chat Memory** | `st.session_state.messages` mapped to `HumanMessage` / `AIMessage` |
-| **Token Streaming** | `st.write_stream(chunk.content for chunk in llm.stream(history))` |
-| **Reset Conversation** | **Clear Chat** button clears state & triggers `st.rerun()` |
-
-```bash
-./myenv/bin/streamlit run apps/app.py --server.port 8502
-```
-
-</details>
+| Area | Entry Point | Description |
+|---|---|---|
+| **Streamlit Chat** | [`apps/app.py`](./apps/app.py) | Streaming conversational UI with `ChatOllama`, model selector, temperature slider, and session memory (port `8502`). |
+| **Streamlit Controls** | [`apps/streamlitcontrols.py`](./apps/streamlitcontrols.py) | UI playground covering buttons, CSV upload (`pandas`), radio view toggles, and `st.form` (port `8501`). |
+| **Text RAG** | [`rag/text-rag/cppData.ipynb`](./rag/text-rag/cppData.ipynb) | Loads [`CppData.txt`](./rag/text-rag/CppData.txt) with `TextLoader`, splits chunks, embeds via `all-MiniLM-L6-v2`, and queries `FAISS`. |
+| **PDF RAG** | [`rag/pdf-rag/pdfdata.ipynb`](./rag/pdf-rag/pdfdata.ipynb) | PDF RAG notebook paired with [`AYN.pdf`](./rag/pdf-rag/AYN.pdf) (*Attention Is All You Need*) using `PyPDFLoader` and `pypdf`. |
+| **Data Analysis** | [`data-analysis/miniproject1.ipynb`](./data-analysis/miniproject1.ipynb) | Student marks and grade classification analysis with `NumPy`, `Pandas`, and `Matplotlib` bar charts. |
 
 <details>
-<summary><b>2. <code>streamlitcontrols.py</code> — Interactive Streamlit Controls Lab (Port <code>8501</code>)</b></summary>
+<summary><b>Module Details &amp; Key APIs</b></summary>
 
-A compact playground in [`streamlitcontrols.py`](./apps/streamlitcontrols.py) demonstrating reactive Streamlit UI primitives:
+### 1. Streaming Ollama Chatbot — [`apps/app.py`](./apps/app.py)
+- **Model & Parameters:** Sidebar `st.text_input("Ollama Model", value="llama3.2")` and `st.slider("Temperature", 0.0, 1.0, 0.7, 0.1)`.
+- **Chat History:** Stored in `st.session_state.messages` and mapped to `HumanMessage` / `AIMessage`.
+- **Streaming:** `st.write_stream(chunk.content for chunk in llm.stream(history))`.
 
-- **Greeting Trigger:** `st.text_input("Enter your name:")` paired with `st.button("Greet")`.
-- **Live CSV Inspector:** `st.file_uploader("upload a csv", type="csv")` parsed into a `pandas` DataFrame (`pd.read_csv`).
-- **View Switcher:** `st.radio("Choose view", ["Show Chart", "Show Table"])` conditional layout.
-- **Batched Form:** `st.form("user_form")` with `st.form_submit_button("Submit")` and `st.success(...)`.
+### 2. Streamlit Controls Lab — [`apps/streamlitcontrols.py`](./apps/streamlitcontrols.py)
+- **Widgets:** `st.text_input`, `st.button`, `st.radio`, and batched `st.form`.
+- **CSV Upload:** `st.file_uploader("upload a csv", type="csv")` parsed with `pd.read_csv`.
 
-```bash
-./myenv/bin/streamlit run apps/streamlitcontrols.py --server.port 8501
-```
+### 3. Text &amp; PDF RAG — [`rag/text-rag/`](./rag/text-rag) &amp; [`rag/pdf-rag/`](./rag/pdf-rag)
+- **Loaders:** `TextLoader` for plain text (`CppData.txt`) and `PyPDFLoader` (`pypdf`) for multi-page PDFs (`AYN.pdf`).
+- **Chunking:** `RecursiveCharacterTextSplitter` from `langchain_text_splitters`.
+- **Embeddings & Search:** `HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")` indexed into `FAISS.from_documents(...)` and queried with `db.similarity_search(query)`.
 
-</details>
-
-<details>
-<summary><b>3. <code>rag/text/cppData.ipynb</code> &amp; <code>rag/text/CppData.txt</code> — LangChain RAG Document Loader</b></summary>
-
-Jupyter notebook [`cppData.ipynb`](./rag/text/cppData.ipynb) demonstrating document ingestion from [`CppData.txt`](./rag/text/CppData.txt):
-
-```python
-from langchain_community.document_loaders import TextLoader
-
-loader = TextLoader("CppData.txt", encoding="utf-8")
-text_documents = loader.load()
-print(text_documents[0])
-```
-
-Paired with vector/embedding libraries in [`requirements.txt`](./requirements.txt) (`langchain-text-splitters`, `faiss-cpu`, `sentence-transformers`) for downstream chunking and semantic retrieval.
+### 4. Student Grades Analysis — [`data-analysis/miniproject1.ipynb`](./data-analysis/miniproject1.ipynb)
+- Builds a student scores `DataFrame` (`Math`, `Science`, `English`), computes per-student averages and totals with `NumPy`, assigns letter grades (`A`/`B`/`C`/`F`), and plots student and subject averages with `Matplotlib`.
 
 </details>
 
@@ -92,222 +65,119 @@ Paired with vector/embedding libraries in [`requirements.txt`](./requirements.tx
 
 ## Architecture
 
-<div align="center">
-  <img src="./assets/architecture-flow.svg" alt="Animated Bidirectional Streaming Architecture Flow" width="100%" />
-</div>
-
-<details>
-<summary><b>Interactive Sequence Diagram (Click to expand)</b></summary>
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User
-    participant UI as Streamlit UI (app.py)
-    participant State as st.session_state
-    participant LC as LangChain (ChatOllama)
-    participant Ollama as Ollama Server (:11434)
-
-    User->>UI: Type prompt in st.chat_input()
-    UI->>State: Append Human message
-    UI->>LC: llm.stream(history)
-    LC->>Ollama: POST /api/chat (model: llama3.2)
-    loop Token Streaming
-        Ollama-->>LC: Stream chunk
-        LC-->>UI: Yield chunk.content
-        UI-->>User: Live render via st.write_stream()
-    end
-    UI->>State: Save Assistant response
-```
-
-</details>
+<img src="./assets/architecture-flow.svg" alt="Streaming Chat and RAG Architecture" width="100%" />
 
 ---
 
 ## Quick Start
 
-<div align="center">
-  <img src="./assets/terminal-demo.svg" alt="Animated Terminal Quick Start" width="100%" />
-</div>
+### 1. Activate environment &amp; install dependencies
 
-<br/>
-
-Interactive setup checklist:
-
-- [ ] **1. Activate environment & install dependencies** (from [`requirements.txt`](./requirements.txt)):
-  ```bash
-  source myenv/bin/activate
-  pip install -r requirements.txt
-  ```
-- [ ] **2. Install & start Ollama, then pull `llama3.2`:**
-  ```bash
-  brew install ollama
-  ollama serve
-  ollama pull llama3.2
-  ```
-- [ ] **3. Run the Streamlit apps:**
-  ```bash
-  ./myenv/bin/streamlit run apps/streamlitcontrols.py --server.port 8501
-  ./myenv/bin/streamlit run apps/app.py --server.port 8502
-  ```
-
----
-
-## Repository Structure
-
-<details>
-<summary><b>Click to expand project file tree</b></summary>
-
-```text
-Dec-Training/
-├── assets/
-│   ├── hero-banner.svg          # Animated typing gradient banner
-│   ├── project-cards.svg        # Animated 3-card module showcase
-│   ├── architecture-flow.svg    # Bidirectional streaming flow diagram
-│   ├── terminal-demo.svg        # Animated zsh launch demo
-│   └── wave-footer.svg          # Morphing gradient wave footer
-├── apps/
-│   ├── app.py                   # Streaming Ollama + LangChain chatbot
-│   └── streamlitcontrols.py     # Interactive Streamlit widgets & CSV lab
-├── rag/
-│   ├── text/
-│   │   ├── cppData.ipynb        # LangChain TextLoader RAG notebook
-│   │   └── CppData.txt          # C++ knowledge-base corpus
-│   └── pdf/
-│       ├── pdfdata.ipynb        # LangChain PyPDFLoader RAG notebook
-│       ├── AYN.pdf              # Attention Is All You Need PDF
-│       └── sample.pdf           # Sample multi-page PDF
-├── requirements.txt             # Project Python dependencies
-└── README.md                    # Interactive animated documentation
-```
-
-</details>
-
----
-
-## Interactive Streamlit Reference
-
-<details>
-<summary><b>Widgets &amp; User Input</b></summary>
-
-- **Text Input:** `st.text_input("Enter your name")`
-- **Slider:** `st.slider("Select a value", 0, 100, 50)`
-- **Checkbox:** `st.checkbox("Enable feature")`
-- **Selectbox:** `st.selectbox("Choose an option", ["A", "B", "C"])`
-- **Radio:** `st.radio("Choose view", ["Show Chart", "Show Table"])`
-- **Button:** `st.button("Submit")`
-
-</details>
-
-<details>
-<summary><b>Displaying Data &amp; Charts</b></summary>
-
-```python
-import streamlit as st
-import pandas as pd
-
-df = pd.DataFrame({
-    "col1": [1, 2, 3],
-    "col2": ["A", "B", "C"],
-})
-
-st.dataframe(df)
-st.line_chart([1, 2, 3, 4])
-st.bar_chart({"a": [1, 2, 3], "b": [4, 5, 6]})
-```
-
-</details>
-
-<details>
-<summary><b>Layouts, Forms &amp; Session State</b></summary>
-
-```python
-import streamlit as st
-
-col1, col2 = st.columns(2)
-with col1:
-    st.header("Column 1")
-with col2:
-    st.header("Column 2")
-
-with st.form("my_form"):
-    username = st.text_input("Username")
-    submitted = st.form_submit_button("Submit")
-if submitted:
-    st.success(f"Welcome, {username}!")
-
-if "count" not in st.session_state:
-    st.session_state.count = 0
-if st.button("Increment"):
-    st.session_state.count += 1
-st.write("Count:", st.session_state.count)
-```
-
-</details>
-
-<details>
-<summary><b>Widget Quick-Lookup Table</b></summary>
-
-| Widget / Feature | Description |
-|---|---|
-| `st.title` / `st.header` | App title and section headers |
-| `st.write` / `st.write_stream` | General display & token streaming |
-| `st.chat_input` / `st.chat_message` | Chat UI components |
-| `st.text_input` / `st.slider` | Text entry and numeric sliders |
-| `st.radio` / `st.selectbox` | Single-choice selectors |
-| `st.file_uploader` | Upload CSV/files into memory |
-| `st.form` | Batched form submission |
-| `st.session_state` | Persist state across reruns |
-
-</details>
-
----
-
-## Troubleshooting & FAQ
-
-<details>
-<summary><b><code>Error connecting to Ollama: [Errno 61] Connection refused</code></b></summary>
-
-Ollama is not running on port `11434`. Start the server first:
 ```bash
+source myenv/bin/activate
+pip install -r requirements.txt
+```
+
+### 2. Start Ollama &amp; pull the local model
+
+```bash
+brew install ollama   # if not already installed
 ollama serve
-```
-</details>
-
-<details>
-<summary><b><code>404 model not found</code> when sending a chat message</b></summary>
-
-Make sure the model typed in the sidebar (`Ollama Model`) is pulled locally:
-```bash
-ollama list
 ollama pull llama3.2
 ```
-</details>
 
-<details>
-<summary><b>Streamlit opens on port <code>8502</code> instead of <code>8501</code></b></summary>
+### 3. Run the Streamlit apps
 
-Port `8501` is already occupied by another Streamlit instance (for example [`streamlitcontrols.py`](./apps/streamlitcontrols.py)), so Streamlit automatically binds the next free port (`8502`). Pass `--server.port <PORT>` to pick a specific port.
+```bash
+./myenv/bin/streamlit run apps/streamlitcontrols.py --server.port 8501
+./myenv/bin/streamlit run apps/app.py --server.port 8502
+```
 
-</details>
+### 4. Run the notebooks
+
+Open any `.ipynb` file in VS Code (`rag/text-rag/cppData.ipynb`, `rag/pdf-rag/pdfdata.ipynb`, or `data-analysis/miniproject1.ipynb`) and select the `myenv` Python kernel.
+
+---
+
+## Project Structure
+
+```text
+Dec Training/
+├── .gitignore
+├── README.md
+├── requirements.txt
+├── myenv/                            # Local Python 3.12 virtual environment
+├── assets/
+│   ├── hero-banner.svg               # Static header visual
+│   └── architecture-flow.svg         # Chat & RAG pipeline diagram
+├── apps/
+│   ├── app.py                        # Streaming Ollama + LangChain chatbot
+│   └── streamlitcontrols.py          # Interactive Streamlit controls lab
+├── rag/
+│   ├── text-rag/
+│   │   ├── cppData.ipynb             # TextLoader + FAISS RAG notebook
+│   │   └── CppData.txt               # C++ text corpus
+│   └── pdf-rag/
+│       ├── pdfdata.ipynb             # PyPDFLoader + FAISS RAG notebook
+│       └── AYN.pdf                   # Attention Is All You Need PDF
+└── data-analysis/
+    └── miniproject1.ipynb            # NumPy, Pandas & Matplotlib analysis
+```
 
 ---
 
 ## Tech Stack
 
-| Layer | Tools |
+| Layer | Libraries &amp; Tools |
 |---|---|
-| **Frontend UI** | `streamlit`, `pandas` |
-| **LLM Orchestration** | `langchain`, `langchain-community`, `langchain-ollama`, `langchain-text-splitters` |
+| **UI & Apps** | `streamlit`, `pandas` |
+| **Data & Plotting** | `numpy`, `pandas`, `matplotlib` |
+| **LLM & RAG** | `langchain`, `langchain-community`, `langchain-ollama`, `langchain-text-splitters`, `pypdf` |
+| **Embeddings & Vector DB** | `langchain-huggingface`, `sentence-transformers` (`all-MiniLM-L6-v2`), `faiss-cpu` |
 | **Local Inference** | `ollama` (`llama3.2`) |
-| **Embeddings & Vector Store** | `sentence-transformers`, `faiss-cpu`, `langchain-huggingface` |
+
+---
+
+## Troubleshooting
+
+<details>
+<summary><b><code>Error connecting to Ollama: [Errno 61] Connection refused</code></b></summary>
+
+Ollama is not running on port `11434`. Start it in a terminal before sending messages:
+
+```bash
+ollama serve
+```
+
+</details>
+
+<details>
+<summary><b><code>404 model not found</code> in the chatbot</b></summary>
+
+Confirm the model entered in the sidebar is pulled locally:
+
+```bash
+ollama list
+ollama pull llama3.2
+```
+
+</details>
+
+<details>
+<summary><b><code>ModuleNotFoundError</code> inside a notebook</b></summary>
+
+Ensure VS Code's notebook kernel is set to `./myenv/bin/python`, then run:
+
+```bash
+./myenv/bin/pip install -r requirements.txt
+```
+
+</details>
 
 ---
 
 <div align="center">
 
-Built with **Streamlit**, **LangChain**, and **Ollama** • [Official Streamlit Docs](https://docs.streamlit.io/) • [Back to Top ⬆](#top)
-
-<img src="./assets/wave-footer.svg" alt="Animated Wave Footer" width="100%" />
+[Back to top](#top)
 
 </div>

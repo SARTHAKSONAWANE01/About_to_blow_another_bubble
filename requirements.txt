@@ -1,5 +1,7 @@
 streamlit
 pandas
+numpy
+matplotlib
 langchain
 langchain-community
 langchain-ollama
