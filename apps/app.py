@@ -17,7 +17,8 @@ APP_NAME = "SGPT"
 APP_TAGLINE = "Local AI Workspace"
 CHATS_FILE = Path.home() / ".sgpt" / "chats.json"
 DEFAULT_OLLAMA_HOST = "http://127.0.0.1:11434"
-DEFAULT_FALLBACK_MODELS = ["llama3.2:3b", "llama3.2", "llama3.2:1b"]
+DEFAULT_MODEL = "llama3.2"
+DEFAULT_FALLBACK_MODELS = [DEFAULT_MODEL, "llama3.2:3b", "llama3.2:1b"]
 CONTEXT_WINDOW_OPTIONS = [2048, 4096, 8192]
 MAX_RECENT_CHATS = 20
 
@@ -82,7 +83,7 @@ def _sanitize_chat(chat_id: str, raw: Any) -> dict[str, Any] | None:
     return {
         "id": str(raw.get("id") or chat_id),
         "title": str(raw.get("title") or "New Chat"),
-        "model": str(raw.get("model") or "llama3.2:3b"),
+        "model": str(raw.get("model") or DEFAULT_MODEL),
         "created_at": str(raw.get("created_at") or ts),
         "updated_at": ts,
         "messages": messages,
@@ -153,7 +154,7 @@ def sorted_chat_ids(chats: dict[str, dict[str, Any]]) -> list[str]:
 def format_chat_markdown(chat: dict[str, Any]) -> str:
     lines = [
         f"# {chat.get('title', 'SGPT Chat')}",
-        f"_Model: {chat.get('model', 'llama3.2:3b')}_",
+        f"_Model: {chat.get('model', DEFAULT_MODEL)}_",
         "",
     ]
     for msg in chat.get("messages", []):
@@ -681,12 +682,14 @@ def main() -> None:
     inject_styles()
 
     ollama_online, installed_models = get_installed_models()
-    if "llama3.2:3b" in installed_models:
-        default_model = "llama3.2:3b"
+    if DEFAULT_MODEL in installed_models:
+        default_model = DEFAULT_MODEL
+    elif f"{DEFAULT_MODEL}:latest" in installed_models:
+        default_model = f"{DEFAULT_MODEL}:latest"
     elif installed_models:
         default_model = installed_models[0]
     else:
-        default_model = "llama3.2"
+        default_model = DEFAULT_MODEL
 
     init_state(default_model)
     settings = render_sidebar(installed_models, ollama_online)
