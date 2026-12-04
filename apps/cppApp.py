@@ -7,7 +7,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_ollama import OllamaLLM
 
-DATA_FILE = str(Path(__file__).resolve().parent.parent / "rag" / "text-rag" / "cppData.txt")
+DATA_FILE = str(Path(__file__).resolve().parent.parent / "rag" / "text-rag" / "CppData.txt")
 MODEL_NAME = "llama3.2"
 
 st.set_page_config(page_title="C++ Question Answering Bot" , page_icon="")

@@ -1,6 +1,6 @@
 <div id="top" align="center">
 
-<img src="./assets/hero-banner.svg" alt="Dec Training Overview Banner" width="100%" />
+<img src="./assets/hero-banner.svg" alt="Placement Prep 2026 Overview Banner" width="100%" />
 
 <br/><br/>
 
@@ -19,7 +19,7 @@
 
 ## Overview
 
-**Dec Training** is a local AI engineering and Python learning repository covering:
+**Placement Prep 2026** is a local AI engineering and Python learning repository covering:
 
 - **Streamlit Applications** — a streaming local LLM chatbot via Ollama and an interactive widget lab.
 - **RAG Pipelines** — end-to-end text and PDF ingestion, chunking, HuggingFace embeddings, and FAISS vector search.
@@ -33,7 +33,8 @@ Everything runs locally on macOS (`myenv/` + Ollama on `127.0.0.1:11434`) withou
 
 | Area | Entry Point | Description |
 |---|---|---|
-| **Streamlit Chat** | [`apps/app.py`](./apps/app.py) | Streaming conversational UI with `ChatOllama`, model selector, temperature slider, and session memory (port `8502`). |
+| **Streamlit Chat (SGPT)** | [`apps/app.py`](./apps/app.py) | Streaming conversational UI with `ChatOllama`, installed model selector (`llama3.2`), temperature & context-window tuning, personas, and saved chat history (port `8502`). |
+| **C++ RAG QA Bot** | [`apps/cppApp.py`](./apps/cppApp.py) | Streamlit RAG Q&A bot over [`CppData.txt`](./rag/text-rag/CppData.txt) using `FAISS`, `all-MiniLM-L6-v2`, and `OllamaLLM` (`llama3.2`) (port `8503`). |
 | **Streamlit Controls** | [`apps/streamlitcontrols.py`](./apps/streamlitcontrols.py) | UI playground covering buttons, CSV upload (`pandas`), radio view toggles, and `st.form` (port `8501`). |
 | **Text RAG** | [`rag/text-rag/cppData.ipynb`](./rag/text-rag/cppData.ipynb) | Loads [`CppData.txt`](./rag/text-rag/CppData.txt) with `TextLoader`, splits chunks, embeds via `all-MiniLM-L6-v2`, and queries `FAISS`. |
 | **PDF RAG** | [`rag/pdf-rag/pdfdata.ipynb`](./rag/pdf-rag/pdfdata.ipynb) | PDF RAG notebook paired with [`AYN.pdf`](./rag/pdf-rag/AYN.pdf) (*Attention Is All You Need*) using `PyPDFLoader` and `pypdf`. |
@@ -42,21 +43,25 @@ Everything runs locally on macOS (`myenv/` + Ollama on `127.0.0.1:11434`) withou
 <details>
 <summary><b>Module Details &amp; Key APIs</b></summary>
 
-### 1. Streaming Ollama Chatbot — [`apps/app.py`](./apps/app.py)
-- **Model & Parameters:** Sidebar `st.text_input("Ollama Model", value="llama3.2")` and `st.slider("Temperature", 0.0, 1.0, 0.7, 0.1)`.
-- **Chat History:** Stored in `st.session_state.messages` and mapped to `HumanMessage` / `AIMessage`.
-- **Streaming:** `st.write_stream(chunk.content for chunk in llm.stream(history))`.
+### 1. Streaming Ollama Chatbot (SGPT) — [`apps/app.py`](./apps/app.py)
+- **Model & Parameters:** Sidebar `st.selectbox("Model", ...)` (auto-detects local Ollama models, defaulting to `llama3.2`), `st.slider("Temperature", 0.0, 1.0, ...)`, and `st.select_slider("Context Window (tokens)", [2048, 4096, 8192])`.
+- **Personas & Persistence:** Built-in & custom system prompts plus recent chat history saved locally in `~/.sgpt/chats.json` with Markdown export.
+- **Streaming:** `st.write_stream(llm.stream(...))` via `ChatOllama`.
 
-### 2. Streamlit Controls Lab — [`apps/streamlitcontrols.py`](./apps/streamlitcontrols.py)
+### 2. C++ RAG QA Bot — [`apps/cppApp.py`](./apps/cppApp.py)
+- **Cached Vector Store (`build_db`):** Loads [`rag/text-rag/CppData.txt`](./rag/text-rag/CppData.txt) with `TextLoader`, splits with `RecursiveCharacterTextSplitter`, embeds via `all-MiniLM-L6-v2`, and indexes in `FAISS`.
+- **Grounded Generation (`get_llm`):** Queries `OllamaLLM(model="llama3.2")` with retrieved chunks and displays the matching context in an expander.
+
+### 3. Streamlit Controls Lab — [`apps/streamlitcontrols.py`](./apps/streamlitcontrols.py)
 - **Widgets:** `st.text_input`, `st.button`, `st.radio`, and batched `st.form`.
 - **CSV Upload:** `st.file_uploader("upload a csv", type="csv")` parsed with `pd.read_csv`.
 
-### 3. Text &amp; PDF RAG — [`rag/text-rag/`](./rag/text-rag) &amp; [`rag/pdf-rag/`](./rag/pdf-rag)
+### 4. Text &amp; PDF RAG — [`rag/text-rag/`](./rag/text-rag) &amp; [`rag/pdf-rag/`](./rag/pdf-rag)
 - **Loaders:** `TextLoader` for plain text (`CppData.txt`) and `PyPDFLoader` (`pypdf`) for multi-page PDFs (`AYN.pdf`).
 - **Chunking:** `RecursiveCharacterTextSplitter` from `langchain_text_splitters`.
 - **Embeddings & Search:** `HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")` indexed into `FAISS.from_documents(...)` and queried with `db.similarity_search(query)`.
 
-### 4. Student Grades Analysis — [`data-analysis/miniproject1.ipynb`](./data-analysis/miniproject1.ipynb)
+### 5. Student Grades Analysis — [`data-analysis/miniproject1.ipynb`](./data-analysis/miniproject1.ipynb)
 - Builds a student scores `DataFrame` (`Math`, `Science`, `English`), computes per-student averages and totals with `NumPy`, assigns letter grades (`A`/`B`/`C`/`F`), and plots student and subject averages with `Matplotlib`.
 
 </details>
@@ -89,8 +94,9 @@ ollama pull llama3.2
 ### 3. Run the Streamlit apps
 
 ```bash
-./myenv/bin/streamlit run apps/streamlitcontrols.py --server.port 8501
-./myenv/bin/streamlit run apps/app.py --server.port 8502
+./myenv/bin/python -m streamlit run apps/streamlitcontrols.py --server.port 8501
+./myenv/bin/python -m streamlit run apps/app.py --server.port 8502
+./myenv/bin/python -m streamlit run apps/cppApp.py --server.port 8503
 ```
 
 ### 4. Run the notebooks
@@ -102,7 +108,7 @@ Open any `.ipynb` file in VS Code (`rag/text-rag/cppData.ipynb`, `rag/pdf-rag/pd
 ## Project Structure
 
 ```text
-Dec Training/
+Placement Prep 2026/
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
@@ -111,9 +117,12 @@ Dec Training/
 │   ├── hero-banner.svg               # Static header visual
 │   └── architecture-flow.svg         # Chat & RAG pipeline diagram
 ├── apps/
-│   ├── app.py                        # Streaming Ollama + LangChain chatbot
+│   ├── app.py                        # Streaming Ollama + LangChain chatbot (SGPT)
+│   ├── cppApp.py                     # C++ RAG Q&A Streamlit app
 │   └── streamlitcontrols.py          # Interactive Streamlit controls lab
 ├── rag/
+│   ├── miniprojects/
+│   │   └── miniproject1.ipynb        # Student marks & grades practice notebook
 │   ├── text-rag/
 │   │   ├── cppData.ipynb             # TextLoader + FAISS RAG notebook
 │   │   └── CppData.txt               # C++ text corpus
@@ -159,6 +168,23 @@ Confirm the model entered in the sidebar is pulled locally:
 ```bash
 ollama list
 ollama pull llama3.2
+```
+
+</details>
+
+<details>
+<summary><b><code>No such file or directory: .../Dec Training/myenv/bin/python3.12</code></b></summary>
+
+If `myenv` was created before the folder was renamed to `Placement Prep 2026`, launch commands through Python directly:
+
+```bash
+./myenv/bin/python -m streamlit run apps/cppApp.py --server.port 8503
+```
+
+Or recreate `myenv` cleanly in the renamed folder:
+
+```bash
+rm -rf myenv && python3 -m venv myenv && ./myenv/bin/pip install -r requirements.txt
 ```
 
 </details>
