@@ -1,93 +1,157 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" width="100%" role="img" aria-label="Workspace Architecture Overview">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" width="100%" role="img" aria-label="Detailed Monochrome Architecture Diagram">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#8B949E"/>
+    <marker id="arrow-mono" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#D4D4D8"/>
     </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#58A6FF"/>
-    </marker>
-    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3FB950"/>
-    </marker>
+    <style>
+      @keyframes flowDash {
+        to { stroke-dashoffset: -24; }
+      }
+      .flow-line {
+        stroke-dasharray: 6 6;
+        animation: flowDash 1.2s linear infinite;
+      }
+    </style>
   </defs>
 
   <!-- Outer Frame -->
-  <rect width="1120" height="330" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <rect width="1120" height="480" rx="14" fill="#09090B" stroke="#27272A" stroke-width="1"/>
 
-  <!-- Section 1: Streamlit Chat Architecture -->
-  <text x="32" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#58A6FF">
-    1. STREAMING CHAT PIPELINE (apps/app.py)
+  <!-- Section 1: Streaming Chat Architecture -->
+  <text x="32" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#FAFAFA">
+    01. STREAMING CHAT PIPELINE (apps/app.py • :8502)
   </text>
 
-  <!-- Box 1.1 -->
-  <rect x="32" y="48" width="220" height="78" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="48" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Streamlit UI</text>
-  <text x="48" y="95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8B949E">st.chat_input() • :8502</text>
-  <text x="48" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8B949E">st.session_state.messages</text>
+  <rect x="32" y="48" width="220" height="88" rx="8" fill="#141417" stroke="#3F3F46" stroke-width="1"/>
+  <text x="48" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Streamlit UI &amp; State</text>
+  <text x="48" y="93" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">st.chat_input() + sidebar</text>
+  <text x="48" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#A1A1AA">~/.sgpt/chats.json</text>
+  <text x="48" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">max 20 chats • MD export</text>
 
-  <line x1="252" y1="87" x2="310" y2="87" stroke="#58A6FF" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line class="flow-line" x1="252" y1="92" x2="310" y2="92" stroke="#A1A1AA" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+  <circle r="3" fill="#FAFAFA">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 254 92 L 308 92"/>
+  </circle>
 
-  <!-- Box 1.2 -->
-  <rect x="316" y="48" width="240" height="78" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="332" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">LangChain Message History</text>
-  <text x="332" y="95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8B949E">HumanMessage / AIMessage</text>
-  <text x="332" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8B949E">ChatOllama.stream(history)</text>
+  <rect x="316" y="48" width="240" height="88" rx="8" fill="#141417" stroke="#3F3F46" stroke-width="1"/>
+  <text x="332" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Prompt &amp; History</text>
+  <text x="332" y="93" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">System / Human / AI msgs</text>
+  <text x="332" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#A1A1AA">Persona + ChatOllama()</text>
+  <text x="332" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">temp • num_ctx [2k/4k/8k]</text>
 
-  <line x1="556" y1="87" x2="614" y2="87" stroke="#58A6FF" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line class="flow-line" x1="556" y1="92" x2="614" y2="92" stroke="#A1A1AA" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+  <circle r="3" fill="#FAFAFA">
+    <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M 558 92 L 612 92"/>
+  </circle>
 
-  <!-- Box 1.3 -->
-  <rect x="620" y="48" width="220" height="78" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="636" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Ollama Local Server</text>
-  <text x="636" y="95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8B949E">127.0.0.1:11434</text>
-  <text x="636" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#58A6FF">Model: llama3.2</text>
+  <rect x="620" y="48" width="220" height="88" rx="8" fill="#141417" stroke="#3F3F46" stroke-width="1"/>
+  <text x="636" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Ollama Daemon</text>
+  <text x="636" y="93" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">http://127.0.0.1:11434</text>
+  <text x="636" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#FAFAFA">Model: llama3.2 (3B)</text>
+  <text x="636" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">trust_env=False (no proxy)</text>
 
-  <line x1="840" y1="87" x2="898" y2="87" stroke="#58A6FF" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line class="flow-line" x1="840" y1="92" x2="898" y2="92" stroke="#A1A1AA" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+  <circle r="3" fill="#FAFAFA">
+    <animateMotion dur="1.8s" begin="0.8s" repeatCount="indefinite" path="M 842 92 L 896 92"/>
+  </circle>
 
-  <!-- Box 1.4 -->
-  <rect x="904" y="48" width="184" height="78" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="920" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Token Stream</text>
-  <text x="920" y="95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8B949E">st.write_stream()</text>
-  <text x="920" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8B949E">Live UI render</text>
+  <rect x="904" y="48" width="184" height="88" rx="8" fill="#141417" stroke="#3F3F46" stroke-width="1"/>
+  <text x="920" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Token Stream</text>
+  <text x="920" y="93" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">llm.stream(history)</text>
+  <text x="920" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#A1A1AA">st.write_stream()</text>
+  <text x="920" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">Auto-title + disk save</text>
 
-  <!-- Divider -->
-  <line x1="32" y1="156" x2="1088" y2="156" stroke="#21262D" stroke-width="1"/>
+  <!-- Divider 1 -->
+  <line x1="32" y1="158" x2="1088" y2="158" stroke="#27272A" stroke-width="1"/>
 
   <!-- Section 2: RAG Pipeline -->
-  <text x="32" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#3FB950">
-    2. DOCUMENT RAG PIPELINE (rag/text-rag &amp; rag/pdf-rag)
+  <text x="32" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#D4D4D8">
+    02. DOCUMENT RAG PIPELINE (apps/cppApp.py • rag/text-rag • rag/pdf-rag)
   </text>
 
-  <!-- Box 2.1 -->
-  <rect x="32" y="200" width="220" height="96" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="48" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Document Loaders</text>
-  <text x="48" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#3FB950">TextLoader (CppData.txt)</text>
-  <text x="48" y="266" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#3FB950">PyPDFLoader (AYN.pdf)</text>
-  <text x="48" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#8B949E">langchain-community + pypdf</text>
+  <rect x="32" y="200" width="220" height="94" rx="8" fill="#141417" stroke="#27272A" stroke-width="1"/>
+  <text x="48" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Document Ingestion</text>
+  <text x="48" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">TextLoader (CppData.txt)</text>
+  <text x="48" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">PyPDFLoader (AYN.pdf)</text>
+  <text x="48" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">Source: Resources/</text>
 
-  <line x1="252" y1="248" x2="310" y2="248" stroke="#3FB950" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line class="flow-line" x1="252" y1="247" x2="310" y2="247" stroke="#A1A1AA" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+  <circle r="3" fill="#D4D4D8">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M 254 247 L 308 247"/>
+  </circle>
 
-  <!-- Box 2.2 -->
-  <rect x="316" y="200" width="240" height="96" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="332" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Text Splitter</text>
-  <text x="332" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#C9D1D9">RecursiveCharacter-</text>
-  <text x="332" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#C9D1D9">TextSplitter</text>
-  <text x="332" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#8B949E">chunk_size / chunk_overlap</text>
+  <rect x="316" y="200" width="240" height="94" rx="8" fill="#141417" stroke="#27272A" stroke-width="1"/>
+  <text x="332" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Text Chunking</text>
+  <text x="332" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">RecursiveCharacter-</text>
+  <text x="332" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">TextSplitter</text>
+  <text x="332" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">size=1000 • overlap=200</text>
 
-  <line x1="556" y1="248" x2="614" y2="248" stroke="#3FB950" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line class="flow-line" x1="556" y1="247" x2="614" y2="247" stroke="#A1A1AA" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+  <circle r="3" fill="#D4D4D8">
+    <animateMotion dur="2s" begin="0.5s" repeatCount="indefinite" path="M 558 247 L 612 247"/>
+  </circle>
 
-  <!-- Box 2.3 -->
-  <rect x="620" y="200" width="220" height="96" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="636" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">Vector Embeddings</text>
-  <text x="636" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#C9D1D9">HuggingFaceEmbeddings</text>
-  <text x="636" y="266" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#3FB950">all-MiniLM-L6-v2</text>
-  <text x="636" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#8B949E">sentence-transformers</text>
+  <rect x="620" y="200" width="220" height="94" rx="8" fill="#141417" stroke="#27272A" stroke-width="1"/>
+  <text x="636" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Embeddings &amp; Index</text>
+  <text x="636" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">HuggingFaceEmbeddings</text>
+  <text x="636" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#FAFAFA">all-MiniLM-L6-v2</text>
+  <text x="636" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">FAISS.from_documents()</text>
 
-  <line x1="840" y1="248" x2="898" y2="248" stroke="#3FB950" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line class="flow-line" x1="840" y1="247" x2="898" y2="247" stroke="#A1A1AA" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+  <circle r="3" fill="#D4D4D8">
+    <animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M 842 247 L 896 247"/>
+  </circle>
 
-  <!-- Box 2.4 -->
-  <rect x="904" y="200" width="184" height="96" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="920" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#F0F6FC">FAISS Vector Store</text>
-  <text x="920" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#C9D1D9">FAISS.from_documents</text>
-  <text x="920" y="266" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#3FB950">similarity_search()</text>
-  <text x="920" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#8B949E">Top-k chunk retrieval</text>
+  <rect x="904" y="200" width="184" height="94" rx="8" fill="#141417" stroke="#27272A" stroke-width="1"/>
+  <text x="920" y="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Grounded QA (:8503)</text>
+  <text x="920" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">similarity_search()</text>
+  <text x="920" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#A1A1AA">OllamaLLM(llama3.2)</text>
+  <text x="920" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">Answer + source chunks</text>
+
+  <!-- Divider 2 -->
+  <line x1="32" y1="316" x2="1088" y2="316" stroke="#27272A" stroke-width="1"/>
+
+  <!-- Section 3: Machine Learning Pipeline -->
+  <text x="32" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#A1A1AA">
+    03. MACHINE LEARNING PIPELINE (ML/Preprocessing, SLR &amp; MLR)
+  </text>
+
+  <rect x="32" y="358" width="220" height="88" rx="8" fill="#141417" stroke="#27272A" stroke-width="1"/>
+  <text x="48" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Tabular Datasets</text>
+  <text x="48" y="403" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">Data.csv • Churn (10k)</text>
+  <text x="48" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#A1A1AA">Salary • score • Startups</text>
+  <text x="48" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">pd.read_csv() + iloc</text>
+
+  <line class="flow-line" x1="252" y1="402" x2="310" y2="402" stroke="#71717A" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+  <circle r="3" fill="#A1A1AA">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 254 402 L 308 402"/>
+  </circle>
+
+  <rect x="316" y="358" width="240" height="88" rx="8" fill="#141417" stroke="#27272A" stroke-width="1"/>
+  <text x="332" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Feature Engineering</text>
+  <text x="332" y="403" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">SimpleImputer(mean)</text>
+  <text x="332" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#A1A1AA">OneHot + OrdinalEncoder</text>
+  <text x="332" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">StandardScaler (fit train)</text>
+
+  <line class="flow-line" x1="556" y1="402" x2="614" y2="402" stroke="#71717A" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+  <circle r="3" fill="#A1A1AA">
+    <animateMotion dur="2.2s" begin="0.5s" repeatCount="indefinite" path="M 558 402 L 612 402"/>
+  </circle>
+
+  <rect x="620" y="358" width="220" height="88" rx="8" fill="#141417" stroke="#27272A" stroke-width="1"/>
+  <text x="636" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Split &amp; Model Fit</text>
+  <text x="636" y="403" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">train_test_split (80/20)</text>
+  <text x="636" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#A1A1AA">LinearRegression()</text>
+  <text x="636" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">SLR (1-feat) &amp; MLR (multi)</text>
+
+  <line class="flow-line" x1="840" y1="402" x2="898" y2="402" stroke="#71717A" stroke-width="1.5" marker-end="url(#arrow-mono)"/>
+  <circle r="3" fill="#A1A1AA">
+    <animateMotion dur="2.2s" begin="1s" repeatCount="indefinite" path="M 842 402 L 896 402"/>
+  </circle>
+
+  <rect x="904" y="358" width="184" height="88" rx="8" fill="#141417" stroke="#27272A" stroke-width="1"/>
+  <text x="920" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#FAFAFA">Inference &amp; Plots</text>
+  <text x="920" y="403" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D4D4D8">regressor.predict()</text>
+  <text x="920" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#A1A1AA">Actual vs Predicted</text>
+  <text x="920" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#71717A">Matplotlib scatter/line</text>
 </svg>
