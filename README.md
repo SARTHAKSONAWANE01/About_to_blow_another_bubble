@@ -58,16 +58,19 @@
 
 | Area | Entry Point | Description |
 |---|---|---|
-| **SGPT Local Chatbot** | [`apps/app.py`](./apps/app.py) | Streaming conversational UI with `ChatOllama`, dynamic local Ollama model selector (`llama3.2:3b`), temperature &amp; context-window tuning, personas, search, Markdown export, and persistent recent chats (port `8502`). |
+| **SGPT Hybrid Hub** | [`apps/hub.py`](./apps/hub.py) | Unified workspace combining Ollama tool-calling chat (ML + C++ RAG) with an embedded visual app switcher (port `8500`). |
+| **SGPT Local Chatbot** | [`apps/app.py`](./apps/app.py) | Streaming conversational UI with `ChatOllama`, live **UdyamSaathi** expression avatar + presets, model selector, personas, search, and persistent recent chats (port `8502`). |
 | **C++ RAG QA Bot** | [`apps/cppApp.py`](./apps/cppApp.py) | Streamlit RAG Q&amp;A app over [`CppData.txt`](./resources/CppData.txt) using `FAISS`, `all-MiniLM-L6-v2`, and `OllamaLLM` (`llama3.2`) (port `8503`). |
 | **Streamlit Controls** | [`apps/streamlitcontrols.py`](./apps/streamlitcontrols.py) | Interactive UI playground covering buttons, CSV upload (`pandas`), radio toggles, and `st.form` (port `8501`). |
 | **Text RAG** | [`rag/text-rag/cppData.ipynb`](./rag/text-rag/cppData.ipynb) | Loads [`CppData.txt`](./resources/CppData.txt) with `TextLoader`, splits chunks, embeds via `all-MiniLM-L6-v2`, and queries `FAISS`. |
 | **PDF RAG** | [`rag/pdf-rag/pdfdata.ipynb`](./rag/pdf-rag/pdfdata.ipynb) | PDF RAG notebook paired with [`AYN.pdf`](./resources/AYN.pdf) (*Attention Is All You Need*) using `PyPDFLoader` and `pypdf`. |
 | **Data Preprocessing** | [`ml/preprocessing/dataPreprocessing.ipynb`](./ml/preprocessing/dataPreprocessing.ipynb) | Missing-value mean imputation (`SimpleImputer`), encoding, splitting, and scaling on [`Data.csv`](./resources/Data.csv). |
 | **Churn Preprocessing** | [`ml/preprocessing/churnPreprocessing.ipynb`](./ml/preprocessing/churnPreprocessing.ipynb) | `OneHotEncoder` (`Geography`), `OrdinalEncoder` (`Gender`), train/test split, and `StandardScaler` on [`Churn_Modelling.csv`](./resources/Churn_Modelling.csv). |
-| **Simple Linear Regression** | [`ml/regression/slr/SLR.ipynb`](./ml/regression/slr/SLR.ipynb) • [`ml/regression/slr/scoreSLR.ipynb`](./ml/regression/slr/scoreSLR.ipynb) | Trains `LinearRegression` models on [`Salary_Data.csv`](./resources/Salary_Data.csv) and [`score.csv`](./resources/score.csv) with train/test visualizations. |
+| **Simple &amp; Polynomial Regression** | [`ml/regression/slr/SLR.ipynb`](./ml/regression/slr/SLR.ipynb) • [`ml/regression/linearregression.py`](./ml/regression/linearregression.py) • [`ml/regression/polynomial.py`](./ml/regression/polynomial.py) | `LinearRegression` and `PolynomialFeatures` models on [`Salary_Data.csv`](./resources/Salary_Data.csv), [`score.csv`](./resources/score.csv), and [`Polynomial_Salary_Data.csv`](./resources/Polynomial_Salary_Data.csv). |
 | **Multiple Linear Regression** | [`ml/regression/mlr/StartupsMLR.ipynb`](./ml/regression/mlr/StartupsMLR.ipynb) | Multi-feature profit prediction on [`50_Startups.csv`](./resources/50_Startups.csv) with `OneHotEncoder` (`State`) and predicted vs. actual plots. |
-| **Data Analysis** | [`data-analysis/miniproject1.ipynb`](./data-analysis/miniproject1.ipynb) | Tabular metrics, aggregations, classification, and `Matplotlib` bar charts. |
+| **Classification (Logistic Regression)** | [`Classification/LogisticRegression.ipynb`](./Classification/LogisticRegression.ipynb) • [`ml/logisticregression.py`](./ml/logisticregression.py) | Purchase prediction on [`Social_Network_Ads.csv`](./resources/Social_Network_Ads.csv) with `StandardScaler`, `LogisticRegression`, accuracy, and plots. |
+| **Data Analysis** | [`data-analysis/`](./data-analysis) (`mallcustomer.ipynb`, `matplotpr1.ipynb`, `miniproject1.ipynb`, `miniproject2.ipynb`, `pandasM.ipynb`) | NumPy, Pandas, and Matplotlib exploratory analysis &amp; visualizations across [`Mall_Customers.csv`](./resources/Mall_Customers.csv) and tabular datasets. |
+| **DSA Practice** | [`DSA/lb1.py`](./DSA/lb1.py) | Python array &amp; list problem-solving (rotation, majority element, move zeros, max consecutive ones). |
 
 <details>
 <summary><b>Module Details &amp; Key APIs</b></summary>
@@ -128,6 +131,7 @@ ollama pull llama3.2:3b
 
 **macOS / Linux:**
 ```bash
+./myenv/bin/python -m streamlit run apps/hub.py --server.port 8500
 ./myenv/bin/python -m streamlit run apps/streamlitcontrols.py --server.port 8501
 ./myenv/bin/python -m streamlit run apps/app.py --server.port 8502
 ./myenv/bin/python -m streamlit run apps/cppApp.py --server.port 8503
@@ -149,26 +153,38 @@ Open any `.ipynb` file in VS Code (`ml/`, `rag/`, or `data-analysis/`) and selec
 ## Project Structure
 
 ```text
-About-to-blow-another-bubble/
+Placement Prep 2026/
 ├── .gitignore
 ├── .vscode/
-│   └── settings.json                 # OS-neutral VS Code venv discovery
+│   └── settings.json                 # VS Code / myenv interpreter config
+├── pyrefly.toml                      # Pyrefly type-checker config (gitignored)
 ├── README.md
 ├── requirements.txt
 ├── myenv/                            # Local Python virtual environment (gitignored)
 ├── apps/
+│   ├── hub.py                        # Hybrid Ollama tool-calling + visual app switcher
 │   ├── app.py                        # SGPT streaming Ollama + LangChain chatbot
 │   ├── cppApp.py                     # C++ RAG Q&A Streamlit app
 │   └── streamlitcontrols.py          # Interactive Streamlit controls lab
 ├── assets/
 │   ├── hero-banner.svg               # Minimal animated monochrome header
 │   ├── chatbot-demo.svg              # Animated monochrome SGPT UI preview
-│   └── architecture-flow.svg         # Detailed animated monochrome architecture
+│   ├── architecture-flow.svg         # Detailed animated monochrome architecture
+│   └── avatars/
+│       ├── udyamsaathi/              # 8 dynamic chatbot expression PNGs
+│       └── presets/                  # Pre-recommended avatars (aria, byte, nova, spark)
+├── Classification/
+│   └── LogisticRegression.ipynb      # Logistic Regression notebook (Social_Network_Ads.csv)
+├── DSA/
+│   └── lb1.py                        # Array & list DSA practice
 ├── ml/
+│   ├── logisticregression.py         # Logistic Regression Streamlit app
 │   ├── preprocessing/
 │   │   ├── dataPreprocessing.ipynb   # Missing-value imputation (Data.csv)
 │   │   └── churnPreprocessing.ipynb  # Encoding & scaling (Churn_Modelling.csv)
 │   └── regression/
+│       ├── linearregression.py       # Simple Linear Regression Streamlit app
+│       ├── polynomial.py             # Polynomial Regression Streamlit app
 │       ├── slr/
 │       │   ├── SLR.ipynb             # Simple Linear Regression (Salary_Data.csv)
 │       │   └── scoreSLR.ipynb        # Simple Linear Regression (score.csv)
@@ -180,13 +196,20 @@ About-to-blow-another-bubble/
 │   └── pdf-rag/
 │       └── pdfdata.ipynb             # PyPDFLoader + FAISS RAG notebook
 ├── data-analysis/
-│   └── miniproject1.ipynb            # NumPy, Pandas & Matplotlib analysis
+│   ├── mallcustomer.ipynb            # Mall Customers Matplotlib analysis
+│   ├── matplotpr1.ipynb              # Matplotlib chart fundamentals
+│   ├── miniproject1.ipynb            # NumPy, Pandas & Matplotlib analysis
+│   ├── miniproject2.ipynb            # NumPy student score analysis
+│   └── pandasM.ipynb                 # Pandas DataFrame & aggregation practice
 └── resources/
     ├── AYN.pdf                       # Attention Is All You Need PDF
     ├── CppData.txt                   # C++ text corpus
     ├── Data.csv                      # Preprocessing sample dataset
     ├── Churn_Modelling.csv           # Bank churn dataset (10,000 rows)
+    ├── Mall_Customers.csv            # Mall customer segmentation dataset
+    ├── Polynomial_Salary_Data.csv    # Non-linear salary curve dataset
     ├── Salary_Data.csv               # Experience vs Salary dataset
+    ├── Social_Network_Ads.csv        # Age & Salary vs Purchased dataset
     ├── score.csv                     # Study Hours vs Scores dataset
     └── 50_Startups.csv               # Startup spend vs Profit dataset
 ```
