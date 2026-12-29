@@ -43,8 +43,8 @@
 #print(arr)
  
 #dutch national flag problem:/ sort the array in single pass output=[0,0,1,1,2,2 ]
-from sympy.polys.polyutils import parallel_dict_from_expr
-arr=[2,0,1,2,1,0]
+#from sympy.polys.polyutils import parallel_dict_from_expr
+#arr=[2,0,1,2,1,0]
 
 
 #find the intersection of three arrays
@@ -87,10 +87,19 @@ arr=[2,0,1,2,1,0]
 #print(C) 
 
 #write a fun to count how many times a specific element appears in list O/P=3
-A=[1,2,2,3,4,2]
-count = 0
-k = int(input("enter the element to be counted"))
-for i in range(len(A)):
-    if A[i]== k :
-        count+=1
-print(count)
+#A=[1,2,2,3,4,2]
+#count = 0
+#k = int(input("enter the element to be counted"))
+#for i in range(len(A)):
+#    if A[i]== k :
+#        count+=1
+#print(count)
+
+# count a substring in a string string= abababab substring= user input
+#string = "ababab"
+#substring = input("enter string")
+#count = 0
+#for i in range(len(string)):
+#    if string[i:i+len(substring)]==substring:
+#        count+=1
+#print(count)
