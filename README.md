@@ -59,7 +59,7 @@
 | Area | Entry Point | Description |
 |---|---|---|
 | **SGPT Hybrid Hub** | [`apps/hub.py`](./apps/hub.py) | Unified workspace combining Ollama tool-calling chat (ML + C++ RAG) with an embedded visual app switcher (port `8500`). |
-| **SGPT Local Chatbot** | [`apps/app.py`](./apps/app.py) | Streaming conversational UI with `ChatOllama`, live **UdyamSaathi** expression avatar + presets, model selector, personas, search, and persistent recent chats (port `8502`). |
+| **SGPT Local Chatbot** | [`apps/app.py`](./apps/app.py) | Streaming conversational UI with `ChatOllama`, live **SGPT** expression avatar + presets, model selector, personas, search, and persistent recent chats (port `8502`). |
 | **C++ RAG QA Bot** | [`apps/cppApp.py`](./apps/cppApp.py) | Streamlit RAG Q&amp;A app over [`CppData.txt`](./resources/CppData.txt) using `FAISS`, `all-MiniLM-L6-v2`, and `OllamaLLM` (`llama3.2`) (port `8503`). |
 | **Streamlit Controls** | [`apps/streamlitcontrols.py`](./apps/streamlitcontrols.py) | Interactive UI playground covering buttons, CSV upload (`pandas`), radio toggles, and `st.form` (port `8501`). |
 | **Text RAG** | [`rag/text-rag/cppData.ipynb`](./rag/text-rag/cppData.ipynb) | Loads [`CppData.txt`](./resources/CppData.txt) with `TextLoader`, splits chunks, embeds via `all-MiniLM-L6-v2`, and queries `FAISS`. |
@@ -171,7 +171,7 @@ Placement Prep 2026/
 │   ├── chatbot-demo.svg              # Animated monochrome SGPT UI preview
 │   ├── architecture-flow.svg         # Detailed animated monochrome architecture
 │   └── avatars/
-│       ├── udyamsaathi/              # 8 dynamic chatbot expression PNGs
+│       ├── SGPT/              # 8 dynamic chatbot expression PNGs
 │       └── presets/                  # Pre-recommended avatars (aria, byte, nova, spark)
 ├── Classification/
 │   └── LogisticRegression.ipynb      # Logistic Regression notebook (Social_Network_Ads.csv)

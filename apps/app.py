@@ -36,7 +36,7 @@ EXPRESSION_META: dict[str, dict[str, str]] = {
     "error": {"label": "Error", "color": "#ef4444", "emoji": "❌"},
 }
 
-UDYAMSAATHI_EXPRESSIONS: dict[str, str] = {
+SGPT_EXPRESSIONS: dict[str, str] = {
     "idle": "idle.png",
     "happy": "happy.png",
     "talking": "talking.png",
@@ -48,11 +48,11 @@ UDYAMSAATHI_EXPRESSIONS: dict[str, str] = {
 }
 
 AVATAR_PRESETS: dict[str, dict[str, Any]] = {
-    "udyamsaathi": {
-        "name": "UdyamSaathi",
+    "SGPT": {
+        "name": "SGPT",
         "subtitle": "Default · 8 live expressions",
-        "dir": ASSETS_DIR / "udyamsaathi",
-        "expressions": UDYAMSAATHI_EXPRESSIONS,
+        "dir": ASSETS_DIR / "SGPT",
+        "expressions": SGPT_EXPRESSIONS,
     },
     "nova": {
         "name": "Nova",
@@ -75,7 +75,7 @@ AVATAR_PRESETS: dict[str, dict[str, Any]] = {
         "image": ASSETS_DIR / "presets" / "byte.png",
     },
 }
-DEFAULT_AVATAR_ID = "udyamsaathi"
+DEFAULT_AVATAR_ID = "SGPT"
 
 PERSONAS: dict[str, str] = {
     "Default Assistant": "You are SGPT, a helpful, accurate, and concise AI assistant.",

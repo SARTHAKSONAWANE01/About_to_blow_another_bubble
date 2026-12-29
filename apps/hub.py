@@ -46,7 +46,7 @@ EXPRESSION_META: dict[str, dict[str, str]] = {
     "error": {"label": "Error", "color": "#ef4444", "emoji": "❌"},
 }
 
-UDYAMSAATHI_EXPRESSIONS: dict[str, str] = {
+SGPT_EXPRESSIONS: dict[str, str] = {
     "idle": "idle.png",
     "happy": "happy.png",
     "talking": "talking.png",
@@ -58,11 +58,11 @@ UDYAMSAATHI_EXPRESSIONS: dict[str, str] = {
 }
 
 AVATAR_PRESETS: dict[str, dict[str, Any]] = {
-    "udyamsaathi": {
-        "name": "UdyamSaathi",
+    "SGPT": {
+        "name": "SGPT",
         "subtitle": "8 live expressions",
-        "dir": AVATARS_DIR / "udyamsaathi",
-        "expressions": UDYAMSAATHI_EXPRESSIONS,
+        "dir": AVATARS_DIR / "SGPT",
+        "expressions": SGPT_EXPRESSIONS,
     },
     "nova": {"name": "Nova", "subtitle": "Futuristic AI bot", "image": AVATARS_DIR / "presets" / "nova.png"},
     "aria": {"name": "Aria", "subtitle": "Tech mentor", "image": AVATARS_DIR / "presets" / "aria.png"},
@@ -108,7 +108,7 @@ def get_installed_models() -> tuple[bool, list[str]]:
 
 
 def get_avatar_path(avatar_id: str, mood: str = "idle") -> Path:
-    preset = AVATAR_PRESETS.get(avatar_id) or AVATAR_PRESETS["udyamsaathi"]
+    preset = AVATAR_PRESETS.get(avatar_id) or AVATAR_PRESETS["SGPT"]
     expressions = preset.get("expressions")
     if isinstance(expressions, dict):
         candidate = Path(preset["dir"]) / (expressions.get(mood) or expressions["idle"])
@@ -123,7 +123,7 @@ def get_avatar_data_uri(path_str: str) -> str:
 
 
 def render_face_html(avatar_id: str, mood: str, size: int = 84) -> str:
-    preset = AVATAR_PRESETS.get(avatar_id) or AVATAR_PRESETS["udyamsaathi"]
+    preset = AVATAR_PRESETS.get(avatar_id) or AVATAR_PRESETS["SGPT"]
     meta = EXPRESSION_META.get(mood, EXPRESSION_META["idle"])
     uri = get_avatar_data_uri(str(get_avatar_path(avatar_id, mood)))
     color = meta["color"]
@@ -281,7 +281,7 @@ def _stop_app(app_key: str) -> None:
 def _init_state(default_model: str) -> None:
     st.session_state.setdefault("hub_messages", [])
     st.session_state.setdefault("hub_model", default_model)
-    st.session_state.setdefault("hub_avatar", "udyamsaathi")
+    st.session_state.setdefault("hub_avatar", "SGPT")
     st.session_state.setdefault("hub_mood", "idle")
 
 
